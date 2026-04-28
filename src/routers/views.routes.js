@@ -19,10 +19,8 @@ router.get("/login", (req, res) => {
         }
     });
 });
-// hay que cambiar el middleware de sesion por el nuevo de passport
+
 router.use(ensureSession);
-// router.use(passport.authenticate("jwt", { session: false }));
-// router.use(passport.authenticate("jwt", { failureRedirect: "/login", session: false }));
 
 router.get("/products", async (req, res) => {
     try {
@@ -91,4 +89,7 @@ router.get("/login-failed", async (req, res) => {
     });
 });
 
+router.use(async (req, res, next) => {
+    res.status(404).render("not-found");
+});
 export default router;

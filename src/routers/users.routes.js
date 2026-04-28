@@ -16,4 +16,24 @@ router.post("/", async (req, res) => {
     }
 });
 
+router.param("email", (req, res, next, email) => {
+    if (/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(email)) {
+        next();
+    } else {
+        res.status(400).json({ message: "el formato de mail no es valido" })
+    }
+})
+
+
+router.get("/:email", async (req, res, next) => {
+    console.log("aca se obtiene el email")
+});
+
+router.put("/:email", async (req, res, next) => {
+    console.log("aca se actualiza el email")
+});
+
+router.delete("/:email", async (req, res, next) => {
+    console.log("aca se borra el email")
+});
 export default router;

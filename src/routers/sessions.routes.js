@@ -3,12 +3,12 @@ import passport from "passport";
 
 const router = Router();
 
-router.get("/logout", (req, res) => {
+router.get("/logout", (req, res, next) => {
     try {
         req.session.destroy();
         res.status(200).redirect("/login");
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        next(error);
     }
 });
 
@@ -42,6 +42,8 @@ router.get("/github-login", passport.authenticate("github", {
     session: true
 }));
 
-
+router.use((error, req, res, next) => {
+    res.status(500).json({ error: error.message });
+});
 
 export default router;

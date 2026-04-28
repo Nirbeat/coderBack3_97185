@@ -13,12 +13,14 @@ import { Server } from "socket.io";
 import mongoose from "mongoose";
 import { initializePassport } from "./config/passport.js";
 import passport from "passport";
+import { env } from "./config/env.js";
+
 
 const app = express();
 
-const httpServer = app.listen(3000, () => {
-    console.log("server escuchando en 3000");
-    mongoose.connect("mongodb://localhost:27017/86235")
+const httpServer = app.listen(env.PORT, () => {
+    console.log("server escuchando en " + env.PORT);
+    mongoose.connect(env.MONGO_URI)
         .then(() => console.log("conectado a DB"));
 });
 
@@ -37,10 +39,10 @@ app.set("views", __dirname + "/views");
 
 app.use(express.static(__dirname + "/public"));
 
-app.use(cookieParser("soyelsecretodelacookie"));
+app.use(cookieParser(env.COOKIES_SECRET));
 
 app.use(session({
-    secret: "soyelsecretodelasesion",
+    secret: env.SESSIONS_SECRET,
     cookie: {
         httpOnly: true,
         maxAge: 120000,
@@ -49,7 +51,7 @@ app.use(session({
     resave: false,
     saveUninitialized: false,
     store: MongoStore.create({
-        mongoUrl: "mongodb://localhost:27017/86235",
+        mongoUrl: env.MONGO_URI,
         ttl: 120,
         autoRemove: true,
         autoRemoveInterval: 60

@@ -30,7 +30,7 @@ async function localRegisterCallback(req, username, password, done) {
     }
 }
 
-async function localLoginCallback(username, password, done) {
+async function localLoginCallback(req, username, password, done) {
     try {
         const user = await userModel.findOne({ email: username });
         if (user == null) {
