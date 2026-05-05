@@ -4,6 +4,7 @@ import { userModel } from "../model/usersModel.js";
 import { Strategy as LocalStrategy } from "passport-local";
 import { Strategy as GithubStrategy } from "passport-github2";
 import { Strategy as JWTStrategy, ExtractJwt } from "passport-jwt";
+import { UserDataDTO } from "../dto/users.dto.js";
 
 
 const localConfig = {
@@ -93,16 +94,10 @@ export function initializePassport() {
 
     // solo cuando se utiliza sesiones
     passport.serializeUser((user, done) => {
-        done(null, user._id);
+        done(null, user.email);
     });
-    passport.deserializeUser(async (id, done) => {
-        let user = await userModel.findById(id);
-        user = {
-            _id: user._id,
-            name: user.name,
-            email: user.email,
-            role: user.role
-        }
-        done(null, user);
+    passport.deserializeUser(async (email, done) => {
+        let user = await userModel.findOne({ email });
+        done(null, new UserDataDTO(user));
     });
 }

@@ -26,7 +26,6 @@ const userSchema = new Schema({
         default: "user",
         required: true
     }
-    // AGREGAR ROL
 });
 
 userSchema.pre("save", function () {

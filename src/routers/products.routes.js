@@ -5,14 +5,6 @@ import { ensureAdmin } from "../middlewares/auth.middlewares.js";
 import { validateObjectIdFormat } from "../middlewares/products.middlewares.js";
 
 const router = Router();
-/**
- * "/"obtiene todos
- * "/" crea producto
- * 
- * "/:pid" obtiene por id
- * "/:pid" actualiza por id
- * "/:pid" elimina por id
- */
 
 router.route("/:pid")
     .all(validateObjectIdFormat)

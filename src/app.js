@@ -14,6 +14,7 @@ import mongoose from "mongoose";
 import { initializePassport } from "./config/passport.js";
 import passport from "passport";
 import { env } from "./config/env.js";
+import cors from "cors";
 
 
 const app = express();
@@ -58,11 +59,14 @@ app.use(session({
     })
 }));
 
+
+
 // PASSPORT
 initializePassport();
 app.use(passport.session());
 app.use(passport.initialize());
 
+// app.use(cors());
 app.use("/api/carts", cartsRouter);
 app.use("/api/products", productsRouter);
 app.use("/api/users", usersRouter);

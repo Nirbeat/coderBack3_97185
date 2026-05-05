@@ -2,7 +2,15 @@ import { Router } from "express";
 import { productModel } from "../model/productModel.js";
 import { ensureAdmin, ensureSession } from "../middlewares/auth.middlewares.js";
 
+
+
 const router = Router();
+
+router.use((req, res, next) => {
+    console.log(req.user);
+    next();
+})
+
 router.get("/register", (req, res) => {
     res.render("register", {
         styles: {
